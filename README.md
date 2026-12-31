@@ -10,7 +10,7 @@ Prototipo físico de una línea automatizada de embotellado, controlada por tres
   <img src="images/montaje_completo_1.jpg" alt="Montaje físico del prototipo de embotellado" width="700">
 </p>
 
-**[Demostración del proceso](https://drive.google.com/file/d/16ziQj0htBEQHr0au6mLrFx2Uhjh90Q3G/view?usp=sharing)** · [Informe técnico](Informe%20Proyecto%20MyEP%20-%20Caprioli%2C%20Ortiz.docx) · [Fotos y esquemas](images/)
+**[Demostración del proceso](https://drive.google.com/file/d/16ziQj0htBEQHr0au6mLrFx2Uhjh90Q3G/view?usp=sharing)** · [GIF de transporte y dosificación](images/STM32_prototipo_transporte_y_dosificacion.gif) · [Informe técnico](Informe%20Proyecto%20MyEP%20-%20Caprioli%2C%20Ortiz.docx) · [Fotos y esquemas](images/)
 
 ## Objetivo
 
@@ -57,6 +57,8 @@ El [protocolo RS-485](Proyectos/maestro_final/Core/Src/rs485.c) emplea tramas de
 Se trata de un prototipo académico, no de una instalación industrial certificada. No se afirman métricas de rendimiento industrial, precisión de dosificación ni disponibilidad que no estén respaldadas por los ensayos documentados. El ciclo requiere calibrar la balanza y verificar la dosificación sobre el montaje físico.
 
 ## Compilación y verificación
+
+Se compilaron los tres nodos en Debug y Release con STM32CubeIDE 2.1.1. Consultar el [registro de las seis compilaciones](docs/COMPILACION_CV02.md).
 
 1. Abrir STM32CubeIDE e importar los tres proyectos desde [Proyectos/](Proyectos/) mediante **File → Import → General → Existing Projects into Workspace**.
 2. Compilar individualmente cada firmware con **Build Project** y grabar la placa correspondiente mediante ST-LINK y SWD.
