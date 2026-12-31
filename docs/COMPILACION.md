@@ -1,4 +1,4 @@
-# Compilación del firmware — CV02
+# Compilación del firmware
 
 Se compiló la revisión `4c441efc5636b64b7c6e678dfbce4f36536d967f` en Windows con STM32CubeIDE **2.1.1** y el toolchain GNU para STM32 **14.3.rel1** incluido en la instalación. Se usó el modo headless, en un espacio de trabajo temporal. El contenido de los tres proyectos se verificó contra los blobs del commit antes de compilar.
 

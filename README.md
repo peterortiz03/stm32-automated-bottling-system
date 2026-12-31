@@ -13,7 +13,7 @@ Prototipo físico de una línea automatizada de embotellado, controlada por tres
 
 **3 nodos STM32 · RS-485 · 6/6 compilaciones verificadas**
 
-[Fotografía del montaje](images/montaje_completo_1.jpg) · [Video del proceso](https://drive.google.com/file/d/16ziQj0htBEQHr0au6mLrFx2Uhjh90Q3G/view?usp=sharing) · [Informe técnico](Informe%20Proyecto%20MyEP%20-%20Caprioli%2C%20Ortiz.docx) · [Registro de compilación](docs/COMPILACION_CV02.md)
+[Fotografía del montaje](images/montaje_completo_1.jpg) · [Video del proceso](https://drive.google.com/file/d/16ziQj0htBEQHr0au6mLrFx2Uhjh90Q3G/view?usp=sharing) · [Informe técnico](Informe%20Proyecto%20MyEP%20-%20Caprioli%2C%20Ortiz.docx) · [Registro de compilación](docs/COMPILACION.md)
 
 ## Objetivo
 
