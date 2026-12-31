@@ -1,40 +1,84 @@
-# Llenado y clasificación automática de botellas con STM32
+# Sistema automatizado de llenado, pesaje y clasificación de botellas
 
-Tres placas Blue Pill (STM32F103C8T6) coordinan una cinta transportadora, el llenado de botellas y su clasificación por peso. El firmware está escrito en C con STM32 HAL.
+**Ingeniería Mecatrónica · UNCUYO · 2026**
 
-**[Ver video del proceso](https://drive.google.com/file/d/16ziQj0htBEQHr0au6mLrFx2Uhjh90Q3G/view?usp=sharing)** · [Informe técnico](Informe%20Proyecto%20MyEP%20-%20Caprioli%2C%20Ortiz.docx) · [Fotos y esquemas](images/)
+Prototipo físico de una línea automatizada de embotellado, controlada por tres microcontroladores STM32F103C8T6 que intercambian comandos y eventos mediante RS-485. Integra dosificación de líquidos, transporte, pesaje y clasificación por peso.
 
+> **English summary:** Distributed embedded control system for automated bottle filling, weighing and sorting. Three STM32 microcontrollers communicate over RS-485. My main contributions were the communications subsystem, tank-level and dosing firmware, and system integration.
 
-## Mi aporte
+<p align="center">
+  <img src="images/montaje_completo_1.jpg" alt="Montaje físico del prototipo de embotellado" width="700">
+</p>
 
-En este proyecto en equipo desarrollé la línea de pesaje y clasificación, integré la dosificadora al ciclo automático e implementé la comunicación RS-485 entre los tres nodos. Usé IA como apoyo para programar la comunicación.
+**[Demostración del proceso](https://drive.google.com/file/d/16ziQj0htBEQHr0au6mLrFx2Uhjh90Q3G/view?usp=sharing)** · [Informe técnico](Informe%20Proyecto%20MyEP%20-%20Caprioli%2C%20Ortiz.docx) · [Fotos y esquemas](images/)
 
-- [Control de la cinta y clasificación por peso](Proyectos/Cinta_final/Core/Src/main.c) y [lectura de la balanza](Proyectos/Cinta_final/Core/Src/hx711.c).
-- [Comandos y eventos del protocolo](Proyectos/maestro_final/Core/Inc/protocolo_rs485.h) y [coordinación del ciclo](Proyectos/maestro_final/Core/Src/main.c).
+## Objetivo
 
-## Cómo se coordina el ciclo
+Coordinar las operaciones de una línea de llenado y clasificación mediante una arquitectura distribuida: cada nodo controla su etapa física y el maestro sincroniza el ciclo, supervisa eventos y comunica el estado a una PC.
 
-La cinta avisa al maestro cuando hay una botella en posición. El maestro solicita la dosificación al tanque. Al recibir el evento de llenado completo, habilita el pesaje. La cinta compara el peso con los rangos configurados y usa colas FIFO para accionar los clasificadores a medida que avanzan las botellas.
+## Mi contribución — Pedro Ortiz
 
-| Nodo y firmware | Función | Hardware |
+- Desarrollo principal de la comunicación RS-485 entre los nodos.
+- Desarrollo del nodo tanque: medición y control de nivel, dosificación y coordinación con el maestro.
+- Integración y coordinación del sistema distribuido.
+- Participación en el armado, construcción y pruebas del prototipo físico.
+
+**Código representativo:** [firmware del tanque](Proyectos/tanque_final/Core/Src/main.c) · [comunicación RS-485 del tanque](Proyectos/tanque_final/Core/Src/rs485.c) · [definición del protocolo](Proyectos/maestro_final/Core/Inc/protocolo_rs485.h).
+
+## Tecnologías
+
+| Área | Tecnologías y recursos |
+| --- | --- |
+| Sistemas embebidos | STM32F103C8T6 (Blue Pill), C, STM32 HAL, STM32CubeIDE |
+| Comunicaciones | RS-485, UART/USART, protocolo de tramas con CRC-8 |
+| Sensado | HC-SR04, caudalímetro, celda de carga y HX711 |
+| Actuación y control | Bombas, motor de cinta, servomotores, coordinación de eventos |
+
+## Arquitectura y funcionamiento
+
+![Diagrama de arquitectura distribuida](images/arquitectura-rs485.svg)
+
+| Nodo | Responsabilidad | Esquema electrónico |
 | --- | --- | --- |
-| [Maestro](Proyectos/maestro_final/Core/Src/main.c) | Interpreta comandos de la PC, consulta eventos y supervisa alarmas y tiempos de respuesta. | [Esquema del maestro](images/Esquema_nodo_maestro.png) |
-| [Tanque](Proyectos/tanque_final/Core/Src/main.c) | Mide el nivel con un HC-SR04 y cuenta pulsos del caudalímetro para dosificar el volumen solicitado. | [Esquema del tanque](images/Esquema_nodo_tanque.png) |
-| [Cinta](Proyectos/Cinta_final/Core/Src/main.c) | Controla el motor, lee la celda de carga con un HX711 y acciona tres servomotores. | [Esquema de la cinta](images/Esquema_nodo_cinta.png) |
+| [Maestro](Proyectos/maestro_final/Core/Src/main.c) | Interpreta comandos de PC, consulta eventos y supervisa alarmas y tiempos de respuesta. | [Esquema](images/Esquema_nodo_maestro.png) |
+| [Tanque](Proyectos/tanque_final/Core/Src/main.c) | Mide el nivel mediante HC-SR04 y cuenta pulsos del caudalímetro para dosificar el volumen solicitado. | [Esquema](images/Esquema_nodo_tanque.png) |
+| [Cinta](Proyectos/Cinta_final/Core/Src/main.c) | Controla el motor, lee la celda de carga mediante HX711 y acciona tres servomotores. | [Esquema](images/Esquema_nodo_cinta.png) |
 
-El [protocolo RS-485](Proyectos/maestro_final/Core/Src/rs485.c) usa tramas de 8 bytes. Cada trama contiene inicio, destino, origen, comando, dos bytes de parámetros, CRC-8 y fin. El maestro consulta a los nodos por USART3 y se comunica con la PC por USART1.
+La cinta detecta una botella en posición; el maestro solicita la dosificación al tanque y, al recibir el evento de fin de llenado, habilita el pesaje. La cinta compara el peso con rangos configurados y utiliza colas FIFO para accionar los clasificadores.
 
-## Compilación y prueba de comunicación
+El [protocolo RS-485](Proyectos/maestro_final/Core/Src/rs485.c) emplea tramas de 8 bytes: inicio, destino, origen, comando, dos bytes de parámetros, CRC-8 y fin. El maestro utiliza USART3 para el bus y USART1 para comunicarse con la PC.
 
-1. Abrí un espacio de trabajo nuevo en STM32CubeIDE. En **File → Import → General → Existing Projects into Workspace**, seleccioná la carpeta [Proyectos](Proyectos/) e importá los tres proyectos.
-2. Compilá cada proyecto con **Build Project**. Grabá cada placa con el firmware de su nodo mediante ST-LINK y SWD.
-3. Verificá las conexiones según los esquemas. Para la prueba inicial mantené desconectada la alimentación de potencia de motores y bombas.
-4. Conectá un adaptador USB-UART de 3,3 V al USART1 del maestro. Usá **115200 baudios, 8N1** y terminación CR o LF. Enviá un comando por vez, incluidos los dos puntos.
+## Resultados y limitaciones
+
+- Se construyó un prototipo físico y se documentó su funcionamiento mediante videos, fotografías y esquemas.
+- Se implementaron las secuencias de transporte, llenado, pesaje y clasificación, con supervisión de alarmas.
+- La prueba básica de comunicación permite comprobar la respuesta de ambos nodos esclavos.
+
+Se trata de un prototipo académico, no de una instalación industrial certificada. No se afirman métricas de rendimiento industrial, precisión de dosificación ni disponibilidad que no estén respaldadas por los ensayos documentados. El ciclo requiere calibrar la balanza y verificar la dosificación sobre el montaje físico.
+
+## Compilación y verificación
+
+1. Abrir STM32CubeIDE e importar los tres proyectos desde [Proyectos/](Proyectos/) mediante **File → Import → General → Existing Projects into Workspace**.
+2. Compilar individualmente cada firmware con **Build Project** y grabar la placa correspondiente mediante ST-LINK y SWD.
+3. Verificar conexiones según los esquemas. Para la prueba inicial, mantener desconectada la alimentación de potencia de motores y bombas.
+4. Conectar un adaptador USB-UART de 3,3 V a USART1 del maestro: 115200 baudios, 8N1, terminación CR o LF. Enviar un comando por vez.
 
 | Comando | Respuesta esperada |
 | --- | --- |
-| `:MN` | Estado del maestro, por ejemplo `MAESTRO: INACTIVO` |
+| `:MN` | Estado del maestro, p. ej. `MAESTRO: INACTIVO` |
 | `:TP` | `RX <- TANQUE: PONG CORRECTO` |
 | `:CP` | `RX <- CINTA: PONG CORRECTO` |
 
-Estos comandos permiten verificar la comunicación. Para ensayar el ciclo completo también hay que calibrar la balanza y verificar la dosificación con el montaje físico.
+Estos comandos prueban la comunicación, no sustituyen la validación del ciclo completo.
+
+## Documentación y créditos
+
+- [Informe técnico original](Informe%20Proyecto%20MyEP%20-%20Caprioli%2C%20Ortiz.docx).
+- [Repositorio grupal original](https://github.com/fcaprioli2004/proyecto_micro).
+- [Firmware y configuración de los tres nodos](Proyectos/).
+
+**Autores del proyecto:** Fausto Caprioli y Pedro Ortiz — Ingeniería Mecatrónica, Universidad Nacional de Cuyo.
+
+Fausto desarrolló la línea de pesaje y clasificación, participó en la integración de la dosificadora y en la implementación de la comunicación RS-485, según su documentación original. La sección de contribuciones de este README describe específicamente el aporte de Pedro.
+
+Este repositorio es un fork de presentación personal que conserva el historial del proyecto grupal. Se mantienen los avisos y condiciones de los componentes originales y de terceros; no se otorga una licencia nueva sobre el trabajo compartido.
