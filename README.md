@@ -7,10 +7,13 @@ Prototipo físico de una línea automatizada de embotellado, controlada por tres
 > **English summary:** Distributed embedded control system for automated bottle filling, weighing and sorting. Three STM32 microcontrollers communicate over RS-485. My main contributions were the communications subsystem, tank-level and dosing firmware, and system integration.
 
 <p align="center">
-  <img src="images/montaje_completo_1.jpg" alt="Montaje físico del prototipo de embotellado" width="700">
+  <img src="images/STM32_prototipo_transporte_y_dosificacion.gif" alt="Demostración real del transporte de botellas y la dosificación de líquidos" width="700">
 </p>
+<p align="center"><em>Prototipo físico: transporte y dosificación.</em></p>
 
-**[Demostración del proceso](https://drive.google.com/file/d/16ziQj0htBEQHr0au6mLrFx2Uhjh90Q3G/view?usp=sharing)** · [GIF de transporte y dosificación](images/STM32_prototipo_transporte_y_dosificacion.gif) · [Informe técnico](Informe%20Proyecto%20MyEP%20-%20Caprioli%2C%20Ortiz.docx) · [Fotos y esquemas](images/)
+**3 nodos STM32 · RS-485 · 6/6 compilaciones verificadas**
+
+[Fotografía del montaje](images/montaje_completo_1.jpg) · [Video del proceso](https://drive.google.com/file/d/16ziQj0htBEQHr0au6mLrFx2Uhjh90Q3G/view?usp=sharing) · [Informe técnico](Informe%20Proyecto%20MyEP%20-%20Caprioli%2C%20Ortiz.docx) · [Registro de compilación](docs/COMPILACION_CV02.md)
 
 ## Objetivo
 
@@ -58,7 +61,7 @@ Se trata de un prototipo académico, no de una instalación industrial certifica
 
 ## Compilación y verificación
 
-Se compilaron los tres nodos en Debug y Release con STM32CubeIDE 2.1.1. Consultar el [registro de las seis compilaciones](docs/COMPILACION_CV02.md).
+Se compilaron los tres nodos en Debug y Release con STM32CubeIDE 2.1.1: **6 compilaciones, 0 errores y 0 advertencias**. La verificación cubrió compilación y enlace; no incluyó nuevos ensayos sobre las placas. Consultar el [registro de las seis compilaciones](docs/COMPILACION_CV02.md).
 
 1. Abrir STM32CubeIDE e importar los tres proyectos desde [Proyectos/](Proyectos/) mediante **File → Import → General → Existing Projects into Workspace**.
 2. Compilar individualmente cada firmware con **Build Project** y grabar la placa correspondiente mediante ST-LINK y SWD.
