@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" role="img" aria-labelledby="title desc">
+<title id="title">Arquitectura distribuida del sistema de embotellado</title>
+<desc id="desc">La PC se comunica por UART con el maestro STM32. Un bus RS-485 conecta al maestro con los nodos tanque y cinta.</desc>
+<defs><style>text{font-family:Arial,sans-serif;fill:#243c53}.heading{font-size:23px;font-weight:700}.label{font-size:18px;font-weight:700}.small{font-size:15px}.muted{fill:#536577}.white{fill:white}.node{fill:#fff;stroke:#8299ac;stroke-width:1.5}.line{fill:none;stroke:#316b94;stroke-width:3;stroke-linecap:round}</style></defs>
+<rect x="1" y="1" width="878" height="458" rx="14" fill="#f4f7fa" stroke="#d8e1e9"/>
+<text x="30" y="36" class="heading">Arquitectura de control distribuido</text>
+<text x="30" y="60" class="small muted">Tres STM32F103C8T6 · Firmware C / STM32 HAL</text>
+<rect class="node" x="310" y="82" width="260" height="49" rx="8"/><text x="440" y="112" text-anchor="middle" class="label">PC / terminal</text>
+<path class="line" d="M440 131 V161"/><rect x="463" y="136" width="105" height="23" rx="4" fill="#e3edf5"/><text x="515" y="152" text-anchor="middle" class="small">UART</text>
+<rect class="node" x="290" y="161" width="300" height="72" rx="8"/><text x="440" y="188" text-anchor="middle" class="label">Maestro STM32</text><text x="440" y="211" text-anchor="middle" class="small muted">Coordinación · alarmas · eventos</text>
+<path class="line" d="M440 233 V270 M228 270 H652 M228 270 V303 M652 270 V303"/>
+<rect x="365" y="254" width="150" height="32" rx="6" fill="#316b94"/><text x="440" y="275" text-anchor="middle" class="label white">Bus RS-485</text>
+<rect x="38" y="303" width="380" height="105" rx="9" fill="#e6f0f7" stroke="#316b94" stroke-width="2"/>
+<text x="228" y="332" text-anchor="middle" class="label">Nodo tanque</text><text x="228" y="355" text-anchor="middle" class="small">Nivel · caudalímetro · dosificación</text><text x="228" y="379" text-anchor="middle" class="small muted">HC-SR04 · actuadores de llenado</text>
+<rect class="node" x="462" y="303" width="380" height="105" rx="9"/>
+<text x="652" y="332" text-anchor="middle" class="label">Nodo cinta</text><text x="652" y="355" text-anchor="middle" class="small">Transporte · pesaje · clasificación</text><text x="652" y="379" text-anchor="middle" class="small muted">HX711 · motor · servomotores</text>
+<circle cx="43" cy="433" r="6" fill="#316b94"/><text x="56" y="438" class="small muted">Aporte principal de Pedro: comunicación RS-485 y nodo tanque.</text>
+</svg>
