@@ -24,7 +24,7 @@ Coordinar las operaciones de una línea de llenado y clasificación mediante una
 - Desarrollo principal de la comunicación RS-485 entre los nodos.
 - Desarrollo del nodo tanque: medición y control de nivel, dosificación y coordinación con el maestro.
 - Integración y coordinación del sistema distribuido.
-- Participación en el armado, construcción y pruebas del prototipo físico.
+- Participación en el armado, ensamblado y pruebas del prototipo físico.
 
 **Código representativo:** [firmware del tanque](Proyectos/tanque_final/Core/Src/main.c) · [comunicación RS-485 del tanque](Proyectos/tanque_final/Core/Src/rs485.c) · [definición del protocolo](Proyectos/maestro_final/Core/Inc/protocolo_rs485.h).
 
@@ -57,11 +57,9 @@ El [protocolo RS-485](Proyectos/maestro_final/Core/Src/rs485.c) emplea tramas de
 - Se implementaron las secuencias de transporte, llenado, pesaje y clasificación, con supervisión de alarmas.
 - La prueba básica de comunicación permite comprobar la respuesta de ambos nodos esclavos.
 
-Se trata de un prototipo académico, no de una instalación industrial certificada. No se afirman métricas de rendimiento industrial, precisión de dosificación ni disponibilidad que no estén respaldadas por los ensayos documentados. El ciclo requiere calibrar la balanza y verificar la dosificación sobre el montaje físico.
+Se trata de un prototipo académico, no de una instalación industrial certificada. 
 
 ## Compilación y verificación
-
-Se compilaron los tres nodos en Debug y Release con STM32CubeIDE 2.1.1: **6 compilaciones, 0 errores y 0 advertencias**. La verificación cubrió compilación y enlace; no incluyó nuevos ensayos sobre las placas. Consultar el [registro de las seis compilaciones](docs/COMPILACION_CV02.md).
 
 1. Abrir STM32CubeIDE e importar los tres proyectos desde [Proyectos/](Proyectos/) mediante **File → Import → General → Existing Projects into Workspace**.
 2. Compilar individualmente cada firmware con **Build Project** y grabar la placa correspondiente mediante ST-LINK y SWD.
@@ -83,7 +81,3 @@ Estos comandos prueban la comunicación, no sustituyen la validación del ciclo 
 - [Firmware y configuración de los tres nodos](Proyectos/).
 
 **Autores del proyecto:** Fausto Caprioli y Pedro Ortiz — Ingeniería Mecatrónica, Universidad Nacional de Cuyo.
-
-Fausto desarrolló la línea de pesaje y clasificación, participó en la integración de la dosificadora y en la implementación de la comunicación RS-485, según su documentación original. La sección de contribuciones de este README describe específicamente el aporte de Pedro.
-
-Este repositorio es un fork de presentación personal que conserva el historial del proyecto grupal. Se mantienen los avisos y condiciones de los componentes originales y de terceros; no se otorga una licencia nueva sobre el trabajo compartido.
